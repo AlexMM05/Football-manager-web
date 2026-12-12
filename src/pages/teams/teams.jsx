@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import toast from 'react-hot-toast'
-import { getTeams } from '../services/teamService'
-import { getErrorMessage } from '../services/api'
-import { LEAGUES } from '../utils/labels'
+import { getTeams } from '../../services/teamService'
+import { getErrorMessage } from '../../services/api'
+import { LEAGUES } from '../../utils/labels'
+import './teams.css'
 
-function TeamsPage() {
+export default function Teams() {
   const [teams, setTeams] = useState([])
   const [loading, setLoading] = useState(true)
 
@@ -24,15 +26,14 @@ function TeamsPage() {
       {teams.length === 0 && <p>No hay equipos.</p>}
       <div className="grid">
         {teams.map((team) => (
-          <article key={team.id} className="card">
+          // cada tarjeta es un enlace a la página de detalle del equipo
+          <Link key={team.id} to={`/teams/${team.id}`} className="card card-link">
             <h2>{team.name}</h2>
             <p>{team.city} · {team.stadium}</p>
             <p>{LEAGUES[team.league]} · Fundado en {team.foundedYear}</p>
-          </article>
+          </Link>
         ))}
       </div>
     </section>
   )
 }
-
-export default TeamsPage
