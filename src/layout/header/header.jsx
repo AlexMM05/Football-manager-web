@@ -14,6 +14,9 @@ export default function Header() {
                         <li>
                             <NavLink to="/teams">Equipos</NavLink>
                         </li>
+                        <li>
+                            <NavLink to="/players">Jugadores</NavLink>
+                        </li>
                     </ul>
                 </nav>
             </div>
