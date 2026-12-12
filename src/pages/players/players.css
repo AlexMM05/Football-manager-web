@@ -4,7 +4,6 @@
   margin-bottom: 1rem;
 }
 
-/* el select del estado coge el color de su badge (badge-active, badge-injured...) */
 .status-select {
   border: none;
   border-radius: 999px;

@@ -9,7 +9,6 @@ import Players from "./pages/players/players.jsx"
 import TeamForm from "./pages/teamForm/teamForm.jsx"
 import PlayerForm from "./pages/playerForm/playerForm.jsx"
 
-// Igual que en clase: Header arriba, Footer abajo y en el main lo que cambia según la ruta
 function App() {
   return (
     <>

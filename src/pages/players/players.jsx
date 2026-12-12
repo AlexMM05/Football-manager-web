@@ -15,29 +15,26 @@ import './players.css'
 export default function Players() {
   const [players, setPlayers] = useState([])
   const [teams, setTeams] = useState([])
-  const [position, setPosition] = useState('')   // '' significa "todas"
-  const [teamId, setTeamId] = useState('')       // '' significa "todos"
+  const [position, setPosition] = useState('')
+  const [teamId, setTeamId] = useState('')
 
-  // equipos para rellenar el desplegable del filtro
   useEffect(() => {
     getTeams()
       .then(setTeams)
       .catch((error) => toast.error(getErrorMessage(error)))
   }, [])
 
-  // pido los jugadores con los filtros. Se repite cada vez que cambia position o teamId
+  // se vuelve a ejecutar cada vez que cambia un filtro
   useEffect(() => {
     getPlayers({ position, teamId })
       .then(setPlayers)
       .catch((error) => toast.error(getErrorMessage(error)))
   }, [position, teamId])
 
-  // cambia un jugador de la lista por la versión nueva que devuelve la API
   function replacePlayer(updated) {
     setPlayers(players.map((p) => (p.id === updated.id ? updated : p)))
   }
 
-  // PATCH /players/{id} con el estado elegido en el select de la fila
   async function handleStatusChange(player, status) {
     try {
       const updated = await changePlayerStatus(player.id, status)
@@ -48,11 +45,10 @@ export default function Players() {
     }
   }
 
-  // PATCH /players/{id}/team. Si el dorsal ya está cogido en el otro equipo, la API da 409
   async function handleTransfer(player, newTeamId) {
     try {
       const updated = await transferPlayer(player.id, Number(newTeamId))
-      // si estoy filtrando por equipo, el jugador traspasado ya no pinta nada en esta lista
+      // si estoy filtrando por equipo, lo quito de la lista
       if (teamId && updated.teamId !== Number(teamId)) {
         setPlayers(players.filter((p) => p.id !== updated.id))
       } else {
@@ -64,7 +60,6 @@ export default function Players() {
     }
   }
 
-  // DELETE /players/{id}. Si va bien lo quito de la lista sin volver a pedirla a la API
   async function handleDelete(player) {
     if (!window.confirm(`¿Seguro que quieres borrar a ${player.name}?`)) return
     try {
@@ -80,7 +75,7 @@ export default function Players() {
     <section>
       <div className="page-title">
         <h1>Jugadores</h1>
-        <Link to="/players/new" className="btn">+ Nuevo jugador</Link>
+        <Link to="/players/new" className="btn">Nuevo jugador</Link>
       </div>
 
       <div className="filters">

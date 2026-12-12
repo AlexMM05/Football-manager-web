@@ -9,13 +9,12 @@ const EMPTY_TEAM = {
   name: '',
   city: '',
   stadium: '',
-  foundedYear: '',
+  foundedYear: new Date().getFullYear(),
   league: 'LA_LIGA',
   professional: true,
 }
 
-// El mismo formulario sirve para crear (/teams/new) y para editar (/teams/3/edit).
-// Si en la URL hay id, estoy editando.
+// si la url trae id es que estoy editando
 export default function TeamForm() {
   const { id } = useParams()
   const editing = Boolean(id)
@@ -23,7 +22,6 @@ export default function TeamForm() {
 
   const [team, setTeam] = useState(EMPTY_TEAM)
 
-  // si edito, relleno el formulario con los datos actuales del equipo
   useEffect(() => {
     if (!editing) return
     getTeam(id)
@@ -34,32 +32,30 @@ export default function TeamForm() {
       })
   }, [id, editing, navigate])
 
-  // un solo manejador para todos los campos: uso el atributo name del input
   function handleChange(event) {
-    const { name, value, type, checked } = event.target
-    setTeam({ ...team, [name]: type === 'checkbox' ? checked : value })
+    const { name, value } = event.target
+    setTeam({ ...team, [name]: value })
   }
 
   async function handleSubmit(event) {
-    event.preventDefault()   // que el formulario no recargue la página
+    event.preventDefault()
 
-    // lo que espera TeamRequest en la API (el año como número)
+    // el año y professional no están en el form, pero la API los pide igual
     const body = {
       name: team.name,
       city: team.city,
       stadium: team.stadium,
-      foundedYear: Number(team.foundedYear),
+      foundedYear: team.foundedYear,
       league: team.league,
       professional: team.professional,
     }
 
     try {
-      // POST si es nuevo, PUT si estoy editando
       const saved = editing ? await updateTeam(id, body) : await createTeam(body)
       toast.success(editing ? 'Equipo actualizado' : 'Equipo creado')
       navigate(`/teams/${saved.id}`)
     } catch (error) {
-      toast.error(getErrorMessage(error))   // por ejemplo el 409 del nombre repetido
+      toast.error(getErrorMessage(error))
     }
   }
 
@@ -84,22 +80,12 @@ export default function TeamForm() {
         </label>
 
         <label>
-          Año de fundación
-          <input name="foundedYear" type="number" value={team.foundedYear} onChange={handleChange} required />
-        </label>
-
-        <label>
           Liga
           <select name="league" value={team.league} onChange={handleChange}>
             {Object.entries(LEAGUES).map(([value, label]) => (
               <option key={value} value={value}>{label}</option>
             ))}
           </select>
-        </label>
-
-        <label className="checkbox">
-          <input name="professional" type="checkbox" checked={team.professional} onChange={handleChange} />
-          Profesional
         </label>
 
         <div className="form-buttons">

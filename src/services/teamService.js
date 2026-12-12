@@ -1,7 +1,5 @@
 import api from './api'
 
-// Todas las llamadas a /teams. Cada función devuelve directamente los datos (response.data)
-
 export async function getTeams() {
   const response = await api.get('/teams')
   return response.data
@@ -37,7 +35,6 @@ export async function changeTeamLeague(id, league) {
   return response.data
 }
 
-// el DELETE devuelve 204 sin cuerpo, así que no hay nada que devolver
 export async function deleteTeam(id) {
   await api.delete(`/teams/${id}`)
 }

@@ -14,14 +14,14 @@ import StatsChart from '../../components/statsChart/statsChart'
 import './teamDetail.css'
 
 export default function TeamDetail() {
-  const { id } = useParams()   // el id que viene en la URL: /teams/3
+  const { id } = useParams()
   const navigate = useNavigate()
 
   const [team, setTeam] = useState(null)
   const [players, setPlayers] = useState([])
   const [stats, setStats] = useState(null)
 
-  // pido las tres cosas a la vez: el equipo, su plantilla y sus estadísticas
+  // las tres peticiones a la vez
   useEffect(() => {
     Promise.all([getTeam(id), getTeamPlayers(id), getTeamStats(id)])
       .then(([teamData, playersData, statsData]) => {
@@ -31,11 +31,10 @@ export default function TeamDetail() {
       })
       .catch((error) => {
         toast.error(getErrorMessage(error))
-        navigate('/teams')   // si el equipo no existe (404) vuelvo al listado
+        navigate('/teams')
       })
   }, [id, navigate])
 
-  // PATCH /teams/{id} con la liga elegida en el select
   async function handleLeagueChange(event) {
     try {
       const updated = await changeTeamLeague(id, event.target.value)
@@ -46,7 +45,6 @@ export default function TeamDetail() {
     }
   }
 
-  // DELETE /teams/{id}. Si tiene jugadores la API da 409 y enseño su mensaje
   async function handleDelete() {
     if (!window.confirm(`¿Seguro que quieres borrar ${team.name}?`)) return
     try {
@@ -66,8 +64,7 @@ export default function TeamDetail() {
         <div>
           <h1>{team.name}</h1>
           <p className="muted">
-            {team.city} · {team.stadium} · Fundado en {team.foundedYear}
-            {team.professional ? ' · Profesional' : ' · Amateur'}
+            {team.city} · {team.stadium}
           </p>
         </div>
         <div className="actions">

@@ -5,8 +5,6 @@ import { Toaster } from 'react-hot-toast'
 import './index.css'
 import App from './App.jsx'
 
-// BrowserRouter envuelve la app para poder usar rutas.
-// Toaster es donde aparecen los avisos de react-hot-toast.
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>

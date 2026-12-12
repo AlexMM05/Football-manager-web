@@ -16,7 +16,7 @@ const EMPTY_PLAYER = {
   teamId: '',
 }
 
-// Igual que el de equipos: crear (/players/new) o editar (/players/4/edit)
+// sirve para crear y para editar, como el de equipos
 export default function PlayerForm() {
   const { id } = useParams()
   const editing = Boolean(id)
@@ -25,7 +25,6 @@ export default function PlayerForm() {
   const [player, setPlayer] = useState(EMPTY_PLAYER)
   const [teams, setTeams] = useState([])
 
-  // los equipos hacen falta para el desplegable
   useEffect(() => {
     getTeams()
       .then(setTeams)
@@ -50,7 +49,7 @@ export default function PlayerForm() {
   async function handleSubmit(event) {
     event.preventDefault()
 
-    // los inputs devuelven texto, así que paso a número lo que la API espera como número
+    // los input devuelven texto, paso a número lo que hace falta
     const body = {
       name: player.name,
       position: player.position,
@@ -66,7 +65,6 @@ export default function PlayerForm() {
       toast.success(editing ? `${saved.name} actualizado` : `${saved.name} fichado por ${saved.teamName}`)
       navigate('/players')
     } catch (error) {
-      // aquí salen los 400 (dorsal o edad), el 404 del equipo y el 409 del dorsal repetido
       toast.error(getErrorMessage(error))
     }
   }

@@ -1,8 +1,6 @@
 import api from './api'
 
-// Todas las llamadas a /players
-
-// filters puede llevar position y/o teamId. Solo mando los que tienen valor
+// solo mando los filtros que tienen valor
 export async function getPlayers(filters = {}) {
   const params = {}
   if (filters.position) params.position = filters.position

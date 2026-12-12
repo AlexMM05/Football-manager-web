@@ -1,9 +1,8 @@
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 
-// Gráfico de barras con cuántos jugadores tiene el equipo en cada posición.
-// Recibe el objeto que devuelve GET /teams/{id}/stats
+// gráfico con los jugadores por posición (datos de /stats)
 export default function StatsChart({ stats }) {
-  // recharts necesita un array de objetos, uno por barra
+  // recharts pide un array, un objeto por barra
   const data = [
     { position: 'Porteros', players: stats.goalkeepers },
     { position: 'Defensas', players: stats.defenders },

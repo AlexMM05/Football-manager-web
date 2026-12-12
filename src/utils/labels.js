@@ -1,4 +1,4 @@
-// Textos en español para los valores de los enums de la API
+// textos para enseñar los enums en español
 
 export const LEAGUES = {
   PREMIER_LEAGUE: 'Premier League',
