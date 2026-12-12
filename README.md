@@ -2,9 +2,7 @@
 
 Autor: Alejandro Martínez Mora · 2º DAW
 
-Aplicación web hecha con **React + Vite** que consume la **Football Manager API** (el proyecto de Gabriel, opción B).
-Permite ver y gestionar equipos de fútbol y sus jugadores: listados, detalle con estadísticas, altas, ediciones,
-cambios de estado, traspasos y borrados.
+Aplicación web hecha con React + Vite que consume la Football Manager API. Permite ver y gestionar equipos de fútbol y sus jugadores: listados, detalle con estadísticas, altas, ediciones, cambios de estado, traspasos y borrados.
 
 ## Cómo arrancarlo
 
@@ -17,7 +15,7 @@ cd football-manager-api-front
 .\mvnw.cmd spring-boot:run
 ```
 
-Queda en http://localhost:8080. Al arrancar carga 5 equipos y 10 jugadores de ejemplo.
+Queda en http://localhost:8080 y arranca con 5 equipos y 10 jugadores de ejemplo.
 
 **2. La web** (esta carpeta):
 
@@ -71,24 +69,20 @@ Queda en http://localhost:5173.
 
 ```
 src/
-├── services/      llamadas a la API (api.js, teamService.js, playerService.js)
-├── pages/         una carpeta por página (teams, teamDetail, teamForm, players, playerForm)
-├── components/    componentes reutilizables (statsChart)
-├── layout/        header y footer
-├── utils/         textos en español de los enums (labels.js)
-├── App.jsx        rutas
-└── main.jsx       BrowserRouter y Toaster
+├── services/ llamadas a la API (api.js, teamService.js, playerService.js)
+├── pages/ una carpeta por página (teams, teamDetail, teamForm, players, playerForm)
+├── components/ componentes reutilizables (statsChart)
+├── layout/ header y footer
+├── utils/ textos en español de los enums (labels.js)
+├── App.jsx rutas
+└── main.jsx BrowserRouter y Toaster
 ```
 
-Las páginas nunca llaman a axios directamente: siempre pasan por `services/`. Así, si cambia la URL de la API
-solo hay que tocar `services/api.js`.
+Las páginas nunca llaman a axios directamente, siempre pasan por `services/`: si cambia la URL de la API, solo hay que tocar `services/api.js`.
 
 ## Decisiones
 
-- He usado una copia de la API (`football-manager-api-front`) para no tocar la entrega de DWES. A esa copia le añadí
-  la clase `CorsConfig` (si no, el navegador bloquea las peticiones desde el puerto 5173) y cuatro endpoints para llegar
-  a las peticiones pedidas: el filtro por equipo, el PUT de jugador, el PATCH de liga y el traspaso.
+- He usado una copia de la API (`football-manager-api-front`) para no tocar la entrega de DWES. A esa copia le añadí la clase `CorsConfig` (sin ella, el navegador bloquea las peticiones desde el puerto 5173) y cuatro endpoints para llegar a las peticiones pedidas: el filtro por equipo, el PUT de jugador, el PATCH de liga y el traspaso.
 - Las reglas de negocio están en la API, no en React. El frontend solo enseña el `message` de los errores en un toast.
-- Después de borrar, cambiar el estado o traspasar, actualizo la lista en memoria con lo que devuelve la API
-  en lugar de volver a pedir todos los jugadores.
+- Después de borrar, cambiar el estado o traspasar, actualizo la lista en memoria con lo que devuelve la API, en lugar de volver a pedir todos los jugadores.
 - La estructura de carpetas (`layout/header`, `layout/footer`, un `.css` por componente) sigue la que usamos en clase.
