@@ -1,7 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import toast from 'react-hot-toast'
-import { deletePlayer, getPlayers } from '../../services/playerService'
+import {
+  changePlayerStatus,
+  deletePlayer,
+  getPlayers,
+  transferPlayer,
+} from '../../services/playerService'
 import { getTeams } from '../../services/teamService'
 import { getErrorMessage } from '../../services/api'
 import { POSITIONS, STATUSES } from '../../utils/labels'
@@ -26,6 +31,38 @@ export default function Players() {
       .then(setPlayers)
       .catch((error) => toast.error(getErrorMessage(error)))
   }, [position, teamId])
+
+  // cambia un jugador de la lista por la versión nueva que devuelve la API
+  function replacePlayer(updated) {
+    setPlayers(players.map((p) => (p.id === updated.id ? updated : p)))
+  }
+
+  // PATCH /players/{id} con el estado elegido en el select de la fila
+  async function handleStatusChange(player, status) {
+    try {
+      const updated = await changePlayerStatus(player.id, status)
+      replacePlayer(updated)
+      toast.success(`${updated.name}: ${STATUSES[updated.status]}`)
+    } catch (error) {
+      toast.error(getErrorMessage(error))
+    }
+  }
+
+  // PATCH /players/{id}/team. Si el dorsal ya está cogido en el otro equipo, la API da 409
+  async function handleTransfer(player, newTeamId) {
+    try {
+      const updated = await transferPlayer(player.id, Number(newTeamId))
+      // si estoy filtrando por equipo, el jugador traspasado ya no pinta nada en esta lista
+      if (teamId && updated.teamId !== Number(teamId)) {
+        setPlayers(players.filter((p) => p.id !== updated.id))
+      } else {
+        replacePlayer(updated)
+      }
+      toast.success(`${updated.name} traspasado a ${updated.teamName}`)
+    } catch (error) {
+      toast.error(getErrorMessage(error))
+    }
+  }
 
   // DELETE /players/{id}. Si va bien lo quito de la lista sin volver a pedirla a la API
   async function handleDelete(player) {
@@ -80,13 +117,28 @@ export default function Players() {
               <tr key={player.id}>
                 <td>{player.shirtNumber}</td>
                 <td>{player.name}</td>
-                <td>{player.teamName}</td>
+                <td>
+                  <select
+                    value={player.teamId}
+                    onChange={(event) => handleTransfer(player, event.target.value)}
+                  >
+                    {teams.map((team) => (
+                      <option key={team.id} value={team.id}>{team.name}</option>
+                    ))}
+                  </select>
+                </td>
                 <td>{POSITIONS[player.position]}</td>
                 <td>{player.age}</td>
                 <td>
-                  <span className={`badge badge-${player.status.toLowerCase()}`}>
-                    {STATUSES[player.status]}
-                  </span>
+                  <select
+                    className={`status-select badge-${player.status.toLowerCase()}`}
+                    value={player.status}
+                    onChange={(event) => handleStatusChange(player, event.target.value)}
+                  >
+                    {Object.entries(STATUSES).map(([value, label]) => (
+                      <option key={value} value={value}>{label}</option>
+                    ))}
+                  </select>
                 </td>
                 <td className="row-actions">
                   <Link to={`/players/${player.id}/edit`} className="btn btn-small">Editar</Link>

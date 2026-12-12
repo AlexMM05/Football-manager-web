@@ -3,3 +3,12 @@
   gap: 0.8rem;
   margin-bottom: 1rem;
 }
+
+/* el select del estado coge el color de su badge (badge-active, badge-injured...) */
+.status-select {
+  border: none;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  padding: 0.2rem 0.5rem;
+  cursor: pointer;
+}
