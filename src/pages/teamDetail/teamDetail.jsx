@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import {
   changeTeamLeague,
@@ -76,6 +76,7 @@ export default function TeamDetail() {
               <option key={value} value={value}>{label}</option>
             ))}
           </select>
+          <Link to={`/teams/${team.id}/edit`} className="btn">Editar</Link>
           <button className="btn btn-danger" onClick={handleDelete}>Borrar equipo</button>
         </div>
       </div>

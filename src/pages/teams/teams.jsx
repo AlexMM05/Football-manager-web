@@ -22,7 +22,10 @@ export default function Teams() {
 
   return (
     <section>
-      <h1>Equipos</h1>
+      <div className="page-title">
+        <h1>Equipos</h1>
+        <Link to="/teams/new" className="btn">+ Nuevo equipo</Link>
+      </div>
       {teams.length === 0 && <p>No hay equipos.</p>}
       <div className="grid">
         {teams.map((team) => (

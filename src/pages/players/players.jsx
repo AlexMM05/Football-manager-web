@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { deletePlayer, getPlayers } from '../../services/playerService'
 import { getTeams } from '../../services/teamService'
@@ -40,7 +41,10 @@ export default function Players() {
 
   return (
     <section>
-      <h1>Jugadores</h1>
+      <div className="page-title">
+        <h1>Jugadores</h1>
+        <Link to="/players/new" className="btn">+ Nuevo jugador</Link>
+      </div>
 
       <div className="filters">
         <select value={position} onChange={(event) => setPosition(event.target.value)}>
@@ -84,8 +88,9 @@ export default function Players() {
                     {STATUSES[player.status]}
                   </span>
                 </td>
-                <td>
-                  <button className="btn btn-danger" onClick={() => handleDelete(player)}>
+                <td className="row-actions">
+                  <Link to={`/players/${player.id}/edit`} className="btn btn-small">Editar</Link>
+                  <button className="btn btn-danger btn-small" onClick={() => handleDelete(player)}>
                     Borrar
                   </button>
                 </td>
